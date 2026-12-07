@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1120" role="img">
+    <defs>
+      <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#cf8b68"/>
+        <stop offset="1" stop-color="#8c4634"/>
+      </linearGradient>
+      
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="4" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <filter id="shadow" x="-60%" y="-60%" width="220%" height="220%">
+      <feDropShadow dx="0" dy="26" stdDeviation="28" flood-color="#332018" flood-opacity="0.22"/>
+    </filter>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="42"/>
+    </filter>
+    <radialGradient id="glow" cx="50%" cy="38%" r="68%">
+      <stop offset="0" stop-color="#ffe9d2" stop-opacity="0.62"/>
+      <stop offset="1" stop-color="#ffe9d2" stop-opacity="0"/>
+    </radialGradient>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#bg)"/>
+    <rect width="100%" height="100%" fill="url(#glow)"/>
+    
+  <path d="M150 900 V400 Q150 210 450 210 Q750 210 750 400 V900" fill="#f0c8a8" opacity="0.16"/>
+  <path d="M150 900 V400 Q150 210 450 210 Q750 210 750 400 V900" fill="none" stroke="#ffe0c1" stroke-opacity="0.3" stroke-width="2"/>
+  <path d="M0 902 H900" stroke="#6e3325" stroke-width="2" opacity="0.35"/>
+  <g filter="url(#shadow)">
+    <path d="M450 290 v-64" stroke="#3f2b25" stroke-width="4"/>
+    <path d="M400 206 q50 -50 100 0" fill="none" stroke="#3f2b25" stroke-width="4"/>
+    <path d="M395 300 q-80 30 -95 120 l35 70 q30 20 55 15 l-20 300 q-35 80 80 80 q115 0 80 -80 l-20 -300 q25 5 55 -15 l35 -70 q-15 -90 -95 -120 q-30 55 -110 0z" fill="url(#dress)"/>
+    <defs>
+      <linearGradient id="dress" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#e9a36e"/>
+        <stop offset="0.5" stop-color="#d67d4f"/>
+        <stop offset="1" stop-color="#a94837"/>
+      </linearGradient>
+    </defs>
+    <path d="M370 470 q80 55 160 0" fill="none" stroke="#f3c39a" stroke-width="6" opacity="0.5"/>
+    <path d="M385 490 q-30 50 -15 100 l45 40 l-10 260" fill="none" stroke="#f3c39a" stroke-width="4" opacity="0.3"/>
+    <path d="M515 490 q30 50 15 100 l-45 40 l10 260" fill="none" stroke="#6e2d25" stroke-width="4" opacity="0.25"/>
+    <path d="M390 820 q65 45 120 0" fill="none" stroke="#f2c39f" stroke-width="3" opacity="0.5"/>
+  </g>
+  <g opacity="0.45">
+    <path d="M190 760 q-60 -120 20 -210" fill="none" stroke="#ffe0c1" stroke-width="2"/>
+    <ellipse cx="205" cy="530" rx="25" ry="50" transform="rotate(-25 205 530)" fill="#7d4c3a"/>
+  </g>
+  <path d="M700 390 L702.6 397.4 L710 400 L702.6 402.6 L700 410 L697.4 402.6 L690 400 L697.4 397.4 Z" fill="#ffe6c8" opacity="0.75"/>
+  <path d="M230 302 L232.08 307.92 L238 310 L232.08 312.08 L230 318 L227.92 312.08 L222 310 L227.92 307.92 Z" fill="#ffe6c8" opacity="0.6"/>
+
+    <rect width="100%" height="100%" filter="url(#grain)" opacity="0.09" style="mix-blend-mode:multiply"/>
+    <rect x="22" y="22" width="856" height="1076" fill="none" stroke="#ffe9d2" stroke-opacity="0.22" stroke-width="1.2"/>
+  </svg>

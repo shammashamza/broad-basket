@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 760" role="img">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e7b1bb"/><stop offset="1" stop-color="#b36b86"/></linearGradient>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="4" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+    <filter id="shadow"><feDropShadow dx="0" dy="20" stdDeviation="22" flood-color="#5a2939" flood-opacity="0.3"/></filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="38"/></filter>
+  </defs>
+  <rect width="1600" height="760" fill="url(#bg)"/>
+  <circle cx="1180" cy="300" r="330" fill="#f9dfe4" opacity="0.25" filter="url(#soft)"/>
+  <path d="M0 700 H1600 V760 H0Z" fill="#8f4f68" opacity="0.35"/>
+  <g filter="url(#shadow)">
+    <path d="M1080 690 V350" stroke="#4f3034" stroke-width="6"/>
+    <path d="M1000 350 q80 -60 160 0" fill="none" stroke="#4f3034" stroke-width="5"/>
+    <path d="M1010 420 q-55 30 -75 105 l40 55 q25 12 50 5 l-30 230 q-20 55 85 55 q105 0 85 -55 l-30 -230 q25 7 50 -5 l40 -55 q-20 -75 -75 -105 q-40 45 -90 0z" fill="#f4d5d9"/>
+    <path d="M980 520 q90 60 180 0" fill="none" stroke="#fff" stroke-width="5" opacity="0.55"/>
+    <path d="M940 630 q130 60 260 0 M930 690 q140 50 280 0" fill="none" stroke="#fff" stroke-width="3" opacity="0.3"/>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="300" y="400" width="300" height="290" rx="24" fill="#f1d1d7" opacity="0.9" transform="rotate(-6 450 545)"/>
+    <path d="M340 460 q100 -60 200 0" fill="none" stroke="#c98696" stroke-width="5"/>
+    <circle cx="440" cy="560" r="50" fill="#e7b1bb"/>
+  </g>
+  <g fill="#ffeef1" opacity="0.8">
+    <circle cx="740" cy="220" r="10"/><circle cx="1410" cy="450" r="14"/><circle cx="200" cy="270" r="7"/>
+  </g>
+  <path d="M120 690 q200 -140 360 -40" stroke="#f8dde2" stroke-width="3" fill="none" opacity="0.4"/>
+  <rect width="1600" height="760" filter="url(#grain)" opacity="0.1" style="mix-blend-mode:multiply"/>
+</svg>

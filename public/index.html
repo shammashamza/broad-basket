@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff8ef">
+  <meta name="description" content="Broad Basket — playful toys, beautiful clothing, and fancy jewellery. Curated in Doha.">
+  <title>Broad Basket — Little joys &amp; lovely things</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/store.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#app">Skip to content</a>
+
+  <div class="announcement" id="announcement">
+    <p>Complimentary delivery in Qatar on orders over QAR 250</p>
+  </div>
+
+  <header class="site-header" id="site-header">
+    <button class="icon-btn menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false">
+      <span class="menu-lines"><i></i><i></i></span>
+    </button>
+    <a class="brand" href="#/" aria-label="Broad Basket home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32"><path d="M7 11h18l-2.2 14H9.2L7 11Z"></path><path d="M12 11V8.5a4 4 0 0 1 8 0V11"></path><path d="M11.5 16h9M11.9 20h8.2"></path></svg>
+      </span>
+      <span class="brand-name">broad basket</span>
+    </a>
+    <nav class="primary-nav" aria-label="Primary">
+      <a href="#/shop" data-nav="shop">Shop all</a>
+      <a href="#/shop?category=kids-toys" data-nav="kids-toys">Toys</a>
+      <a href="#/shop?category=clothing" data-nav="clothing">Clothing</a>
+      <a href="#/shop?category=jewellery" data-nav="jewellery">Jewellery</a>
+      <a href="#/page/about" data-nav="story">Our story</a>
+    </nav>
+    <div class="header-actions">
+      <span class="currency-pill" aria-label="Prices in Qatari riyal">QAR</span>
+      <button class="icon-btn" id="search-toggle" aria-label="Search Broad Basket">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16.5 16.5 4.5 4.5"></path></svg>
+      </button>
+      <a class="icon-btn account-button" id="account-toggle" href="#/account" aria-label="Your account">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M5 20a7 7 0 0 1 14 0"></path></svg>
+        <span class="account-badge" id="account-badge" hidden>0</span>
+      </a>
+      <button class="icon-btn cart-button" id="cart-toggle" aria-label="Open basket">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 9h15l-1.6 11H6.1L4.5 9Z"></path><path d="M9 9V6.5a3 3 0 0 1 6 0V9"></path></svg>
+        <span class="cart-count" id="cart-count">0</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-nav" id="mobile-nav" aria-hidden="true">
+    <div class="mobile-nav-head">
+      <span class="eyebrow">Menu</span>
+      <button class="icon-btn" id="mobile-nav-close" aria-label="Close menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"></path></svg>
+      </button>
+    </div>
+    <nav aria-label="Mobile">
+      <a href="#/shop" data-close-nav><span>01</span> Shop all</a>
+      <a href="#/shop?category=kids-toys" data-close-nav><span>02</span> Kids’ toys</a>
+      <a href="#/shop?category=clothing" data-close-nav><span>03</span> Clothing</a>
+      <a href="#/shop?category=jewellery" data-close-nav><span>04</span> Fancy jewellery</a>
+      <a href="#/page/about" data-close-nav><span>05</span> Our story</a>
+      <a href="#/contact" data-close-nav><span>06</span> Contact</a>
+      <a href="#/account" data-close-nav><span>07</span> Sign in / account</a>
+    </nav>
+    <div class="mobile-nav-foot">
+      <p>Doha, Qatar · <a href="mailto:hello@broadbasket.qa">hello@broadbasket.qa</a></p>
+      <p class="mobile-nav-note">Free delivery in Qatar over QAR 250.</p>
+    </div>
+  </div>
+
+  <div class="search-overlay" id="search-overlay" aria-hidden="true">
+    <div class="search-panel">
+      <button class="icon-btn search-close" id="search-close" aria-label="Close search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"></path></svg>
+      </button>
+      <form class="search-form" id="search-form">
+        <label for="search-input" class="eyebrow">Search the basket</label>
+        <div class="search-field">
+          <input id="search-input" name="q" type="search" placeholder="Try “bunny”, “dress”, or “pearl”" autocomplete="off">
+          <button type="submit" aria-label="Submit search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+          </button>
+        </div>
+      </form>
+      <div class="search-suggestions">
+        <span class="eyebrow">Popular right now</span>
+        <a href="#/shop?category=kids-toys">Little toys</a>
+        <a href="#/shop?category=clothing">Twirl-worthy dresses</a>
+        <a href="#/shop?category=jewellery">A little sparkle</a>
+      </div>
+    </div>
+  </div>
+
+  <main id="app" tabindex="-1">
+    <div class="page-loader" aria-live="polite">
+      <div class="loader-mark"><span class="loader-basket">B</span></div>
+      <p>Opening the basket…</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand brand--footer" href="#/" aria-label="Broad Basket home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32"><path d="M7 11h18l-2.2 14H9.2L7 11Z"></path><path d="M12 11V8.5a4 4 0 0 1 8 0V11"></path><path d="M11.5 16h9M11.9 20h8.2"></path></svg>
+          </span>
+          <span class="brand-name">broad basket</span>
+        </a>
+        <p class="footer-tagline">Little joys &amp; lovely things.</p>
+        <p class="footer-note">Playful toys, beautiful clothing, and fancy jewellery — curated in Doha for little ones and their grown-ups.</p>
+        <div class="footer-social">
+          <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram">Instagram</a>
+          <a href="https://pinterest.com" target="_blank" rel="noopener" aria-label="Pinterest">Pinterest</a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <div>
+          <h3>Shop</h3>
+          <a href="#/shop">Everything</a>
+          <a href="#/shop?category=kids-toys">Kids’ toys</a>
+          <a href="#/shop?category=clothing">Clothing</a>
+          <a href="#/shop?category=jewellery">Fancy jewellery</a>
+        </div>
+        <div>
+          <h3>About</h3>
+          <a href="#/page/about">Our story</a>
+          <a href="#/page/care-guide">Care guide</a>
+          <a href="#/contact">Contact</a>
+          <a href="#/account">Track an order</a>
+        </div>
+        <div>
+          <h3>Help</h3>
+          <a href="#/page/shipping-returns">Delivery &amp; returns</a>
+          <a href="#/page/shipping-returns">Returns</a>
+          <a href="#/page/care-guide">Product care</a>
+          <a href="mailto:hello@broadbasket.qa">Email us</a>
+        </div>
+      </div>
+      <div class="footer-newsletter">
+        <h3>Notes from the basket</h3>
+        <p>New arrivals, thoughtful gift ideas, and small reasons to smile. Sent occasionally, never often.</p>
+        <form id="newsletter-form" class="newsletter-form">
+          <label class="sr-only" for="newsletter-email">Email address</label>
+          <input id="newsletter-email" type="email" name="email" placeholder="Your email address" required>
+          <button type="submit" aria-label="Subscribe">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+          </button>
+        </form>
+        <p class="form-note" id="newsletter-note">By joining you agree to our quiet approach to email.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="footer-year"></span> Broad Basket. All rights reserved.</p>
+      <p class="footer-fine">Curated in Doha · A demonstration storefront · Payments are simulated.</p>
+      <div class="footer-legal">
+        <a href="#/page/shipping-returns">Returns</a>
+        <a href="#/page/privacy">Privacy</a>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="mobile-dock" aria-label="Quick navigation">
+    <a href="#/" class="dock-item" data-dock-home>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4v-9Z"></path></svg>
+      <span>Home</span>
+    </a>
+    <a href="#/shop" class="dock-item">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7v7H4zM13 5h7v7h-7zM4 14h7v7H4zM13 14h7v7h-7z"></path></svg>
+      <span>Shop</span>
+    </a>
+    <button type="button" class="dock-item" id="dock-search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16.5 16.5 4.5 4.5"></path></svg>
+      <span>Search</span>
+    </button>
+    <a href="#/account" class="dock-item" data-dock-account>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M5 20a7 7 0 0 1 14 0"></path></svg>
+      <span>Account</span>
+      <span class="dock-count" id="dock-account-count" hidden>0</span>
+    </a>
+    <button type="button" class="dock-item dock-bag" id="dock-cart">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 9h15l-1.6 11H6.1L4.5 9Z"></path><path d="M9 9V6.5a3 3 0 0 1 6 0V9"></path></svg>
+      <span>Basket</span>
+      <span class="dock-count" id="mobile-bag-count">0</span>
+    </button>
+  </nav>
+
+  <div id="cart-root"></div>
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

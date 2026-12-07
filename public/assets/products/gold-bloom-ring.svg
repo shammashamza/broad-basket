@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1120" role="img">
+    <defs>
+      <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#dfb97b"/>
+        <stop offset="1" stop-color="#a6753c"/>
+      </linearGradient>
+      
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="4" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <filter id="shadow" x="-60%" y="-60%" width="220%" height="220%">
+      <feDropShadow dx="0" dy="26" stdDeviation="28" flood-color="#332018" flood-opacity="0.22"/>
+    </filter>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="42"/>
+    </filter>
+    <radialGradient id="glow" cx="50%" cy="38%" r="68%">
+      <stop offset="0" stop-color="#fff7df" stop-opacity="0.62"/>
+      <stop offset="1" stop-color="#fff7df" stop-opacity="0"/>
+    </radialGradient>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#bg)"/>
+    <rect width="100%" height="100%" fill="url(#glow)"/>
+    
+  <circle cx="450" cy="500" r="300" fill="#ffe5b8" opacity="0.3" filter="url(#soft)"/>
+  <g filter="url(#shadow)">
+    <circle cx="450" cy="640" r="170" fill="none" stroke="#c89a4d" stroke-width="26"/>
+    <circle cx="450" cy="640" r="170" fill="none" stroke="#f5dd9c" stroke-width="8" opacity="0.8"/>
+    <circle cx="450" cy="470" r="52" fill="#e9c46a"/>
+    <g fill="#f7e6af" stroke="#c39b52" stroke-width="3">
+      <ellipse cx="450" cy="385" rx="42" ry="62"/>
+      <ellipse cx="535" cy="440" rx="42" ry="62" transform="rotate(50 535 440)"/>
+      <ellipse cx="365" cy="440" rx="42" ry="62" transform="rotate(-50 365 440)"/>
+      <ellipse cx="520" cy="540" rx="42" ry="62" transform="rotate(115 520 540)"/>
+      <ellipse cx="380" cy="540" rx="42" ry="62" transform="rotate(-115 380 540)"/>
+    </g>
+    <circle cx="450" cy="470" r="25" fill="#f9edc6"/>
+    <circle cx="442" cy="462" r="8" fill="#fffdf0"/>
+  </g>
+  <g opacity="0.5">
+    <path d="M180 760 q40 -100 100 -130" stroke="#fff3d2" stroke-width="2" fill="none"/>
+    <path d="M700 330 q60 80 20 170" stroke="#fff3d2" stroke-width="2" fill="none"/>
+  </g>
+  <path d="M710 705 L713.9 716.1 L725 720 L713.9 723.9 L710 735 L706.1 723.9 L695 720 L706.1 716.1 Z" fill="#fff7e0" opacity="0.9"/>
+  <path d="M220 290 L222.6 297.4 L230 300 L222.6 302.6 L220 310 L217.4 302.6 L210 300 L217.4 297.4 Z" fill="#fff7e0" opacity="0.75"/>
+
+    <rect width="100%" height="100%" filter="url(#grain)" opacity="0.09" style="mix-blend-mode:multiply"/>
+    <rect x="22" y="22" width="856" height="1076" fill="none" stroke="#fff7df" stroke-opacity="0.22" stroke-width="1.2"/>
+  </svg>

@@ -1,0 +1,65 @@
+{
+  "home": {
+    "accountButton": true,
+    "badgeHidden": true,
+    "body": "Skip to content\n\nFREE QATAR DELIVERY OVER QAR 250\n\nbroad basket\nShop all\nToys\nClothing\nJewellery\nOur"
+  },
+  "account": {
+    "heading": "Hello, Mariam.",
+    "orders": 2,
+    "stats": [
+      "2",
+      "QAR 1,454.60",
+      "Jul 29, 2026",
+      "1"
+    ],
+    "badge": "1",
+    "badgeHidden": false
+  },
+  "order": {
+    "heading": "Processing",
+    "timeline": 2,
+    "back": true
+  },
+  "notifications": {
+    "rows": 3,
+    "unread": 1,
+    "heading": "Notifications"
+  },
+  "profile": {
+    "switches": 5,
+    "exportButton": true,
+    "deleteButton": true,
+    "password": true
+  },
+  "mobileAccount": {
+    "overflow": false,
+    "dock": "flex",
+    "heading": "Hello, Mariam."
+  },
+  "checkout": {
+    "gate": false,
+    "strip": true,
+    "email": "mariam.alkuwari@example.com",
+    "name": "Mariam Al-Kuwari",
+    "shipping": 2
+  },
+  "bell": {
+    "count": "4",
+    "hidden": false
+  },
+  "adminNotifications": {
+    "rows": 5,
+    "templates": 18,
+    "stats": [
+      "4",
+      "5",
+      "1",
+      "0",
+      "0"
+    ],
+    "settings": true
+  },
+  "errors": [],
+  "logs": []
+}

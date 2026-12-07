@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#25211d">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Broad Basket Admin</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/admin/admin.css">
+  <script src="/admin/admin.js" defer></script>
+</head>
+<body class="admin-body">
+  <div id="login-screen" class="login-screen">
+    <section class="login-visual">
+      <div class="login-visual-bg"></div>
+      <div class="login-brand">
+        <span class="brand-mark">BB</span>
+        <span class="brand-name">broad basket</span>
+      </div>
+      <div class="login-quote">
+        <span class="eyebrow">Broad Basket admin</span>
+        <h2>Everything lovely,<br>in one basket.</h2>
+        <p>Toys, clothing, jewellery, orders, and the little details — all tended from one happy place.</p>
+      </div>
+      <div class="login-stats">
+        <div><strong>15</strong><span>Little joys</span></div>
+        <div><strong>3</strong><span>Worlds</span></div>
+        <div><strong>Doha</strong><span>Curated here</span></div>
+      </div>
+    </section>
+    <section class="login-panel">
+      <div class="login-panel-inner">
+        <div class="login-mobile-brand">
+          <span class="brand-mark">BB</span>
+          <span>Broad Basket</span>
+        </div>
+        <span class="eyebrow">Admin portal</span>
+        <h1>Welcome back.</h1>
+        <p class="login-lede">Sign in to run the basket, look after orders, and keep the lovely things coming.</p>
+        <form id="login-form" class="login-form">
+          <label for="login-email">Email address</label>
+          <input id="login-email" name="email" type="email" autocomplete="username" required placeholder="you@broadbasket.qa">
+          <div class="password-row">
+            <label for="login-password">Password</label>
+            <button type="button" id="toggle-password">Show</button>
+          </div>
+          <input id="login-password" name="password" type="password" autocomplete="current-password" required placeholder="Your password">
+          <div class="login-options">
+            <label class="check"><input type="checkbox" name="remember" value="1"><span>Keep me signed in</span></label>
+            <span class="login-secure">Secure session</span>
+          </div>
+          <p class="form-error" id="login-error" role="alert"></p>
+          <button type="submit" class="btn btn-primary btn-block" id="login-submit">
+            <span>Sign in</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+          </button>
+        </form>
+
+        <div class="demo-access">
+          <div class="demo-access-head"><span>Demo access</span><span class="demo-dot"></span></div>
+          <p>Use a seeded account to explore every role.</p>
+          <div class="demo-accounts">
+            <button type="button" class="demo-account" data-demo-email="admin@broadbasket.qa" data-demo-password="Basket2026!">
+              <span><strong>Owner</strong><small>admin@broadbasket.qa</small></span><span>Use</span>
+            </button>
+            <button type="button" class="demo-account" data-demo-email="manager@broadbasket.qa" data-demo-password="Manager2026!">
+              <span><strong>Manager</strong><small>manager@broadbasket.qa</small></span><span>Use</span>
+            </button>
+            <button type="button" class="demo-account" data-demo-email="support@broadbasket.qa" data-demo-password="Support2026!">
+              <span><strong>Support</strong><small>support@broadbasket.qa</small></span><span>Use</span>
+            </button>
+          </div>
+        </div>
+        <p class="login-fine">Protected by role-based access, session security, and a full audit log.</p>
+      </div>
+    </section>
+  </div>
+
+  <div id="admin-shell" class="admin-shell" hidden>
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <a href="#/dashboard" class="sidebar-logo">
+          <span class="brand-mark">BB</span>
+          <span><strong>Broad Basket</strong><small>Store admin</small></span>
+        </a>
+        <button type="button" class="icon-button sidebar-close" id="sidebar-close" aria-label="Close menu">
+          <svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"></path></svg>
+        </button>
+      </div>
+      <div class="store-status">
+        <span class="live-dot"></span>
+        <span>Storefront is live</span>
+        <a href="/" target="_blank" rel="noopener" title="Open storefront">↗</a>
+      </div>
+      <nav class="sidebar-nav" id="sidebar-nav" aria-label="Admin navigation"></nav>
+      <div class="sidebar-footer">
+        <button type="button" class="sidebar-user" id="sidebar-user" aria-label="Open your profile">
+          <span class="avatar" id="sidebar-avatar">AS</span>
+          <span class="sidebar-user-copy"><strong id="sidebar-user-name">Loading…</strong><small id="sidebar-user-role">Owner</small></span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+        </button>
+        <button type="button" class="sidebar-signout" id="signout-button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5H5v14h5M14 8l4 4-4 4M9 12h9"></path></svg>
+          <span>Sign out</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="admin-workspace">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="icon-button mobile-menu" id="mobile-menu" aria-label="Open menu">
+            <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+          </button>
+          <div class="breadcrumb" id="breadcrumb">
+            <span>Broad Basket</span>
+            <i>/</i>
+            <strong>Dashboard</strong>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="global-search" id="global-search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16.5 16.5 4.5 4.5"></path></svg>
+            <input id="global-search-input" type="search" placeholder="Search orders, products, customers…" autocomplete="off" aria-label="Search admin">
+            <kbd>Ctrl K</kbd>
+            <div class="search-results" id="search-results" hidden></div>
+          </div>
+          <div class="notification-center">
+            <button type="button" class="icon-button notification-bell" id="admin-notification-button" aria-label="Open notifications" aria-expanded="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path><path d="M10 21h4"></path></svg>
+              <span class="notification-dot" id="admin-notification-count" hidden>0</span>
+            </button>
+            <div class="notification-popover" id="admin-notification-menu" hidden>
+              <div class="notification-popover-head"><strong>Notifications</strong><button type="button" class="link-button" id="admin-notification-read-all">Mark all read</button></div>
+              <div id="admin-notification-list" class="notification-popover-list"><p class="muted">Loading…</p></div>
+              <a class="notification-popover-foot" href="#/notifications">Open notification centre →</a>
+            </div>
+          </div>
+          <a class="btn btn-ghost topbar-store" href="/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M19 14v6H5V5h6"></path></svg>
+            <span>View store</span>
+          </a>
+          <button type="button" class="avatar avatar--topbar" id="topbar-avatar" aria-label="Account menu">AS</button>
+        </div>
+      </header>
+
+      <main id="admin-view" class="admin-main" tabindex="-1">
+        <div class="page-loading">
+          <div class="spinner"></div>
+          <span>Opening the studio…</span>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-stack" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

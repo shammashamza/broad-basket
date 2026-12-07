@@ -1,0 +1,18 @@
+{
+  "name": "broad-basket",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Broad Basket — a QAR ecommerce storefront and admin portal for toys, clothing, and fancy jewellery, with a zero-dependency Node.js backend.",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node tests/api.test.js",
+    "seed": "node scripts/seed.js",
+    "prepare:live": "node scripts/prepare-live.js",
+    "assets": "node scripts/generate-assets.js"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  }
+}
