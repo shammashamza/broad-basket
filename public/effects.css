@@ -257,3 +257,20 @@
 @media (prefers-reduced-motion: reduce) {
   .bb-3d-ring, .bb-3d-overlay, .bb-3d-dialog { animation: none; }
 }
+
+
+/* Night mode switch (top header) */
+.bb-night-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 42px; height: 42px; border-radius: 50%; cursor: pointer;
+  border: 1px solid var(--line-dark); background: transparent; color: inherit;
+  transition: transform .35s cubic-bezier(.34,1.56,.64,1), background .25s, color .25s;
+}
+.bb-night-btn:hover { transform: rotate(-18deg) scale(1.08); }
+.bb-night-btn svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.bb-night-btn .bb-sun { display: none; }
+.bb-night-btn.is-night .bb-sun { display: block; }
+.bb-night-btn.is-night .bb-moon { display: none; }
+body, .site-header, .product-card, .cart-drawer, .button, .world-card {
+  transition: background-color .45s ease, color .45s ease, border-color .45s ease;
+}
