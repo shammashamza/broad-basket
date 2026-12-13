@@ -75,7 +75,7 @@
       { transform: 'translate(0,0) scale(1) rotate(0deg)', opacity: 1, borderRadius: '18px' },
       { transform: 'translate(' + dx * 0.55 + 'px,' + (dy - 90) + 'px) scale(.45) rotate(-6deg)', opacity: .95, offset: .55 },
       { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(.08) rotate(8deg)', opacity: .25, borderRadius: '50%' }
-    ], { duration: 780, easing: 'cubic-bezier(.22,1,.36,1)' }).finished.then(function () {
+    ], { duration: 1150, easing: 'cubic-bezier(.22,1,.36,1)' }).finished.then(function () {
       clone.remove();
       cart.classList.remove('bb-bounce');
       void cart.offsetWidth;
