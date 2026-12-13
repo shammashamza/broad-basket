@@ -94,7 +94,7 @@
 }
 .cart-count.bb-pop { animation: bb-count-pop .45s cubic-bezier(.34,1.56,.64,1); }
 .bb-fly-img {
-  position: fixed; z-index: 3000; pointer-events: none; object-fit: cover;
+  position: fixed; z-index: 10000; pointer-events: none; object-fit: cover;
   border-radius: 18px; box-shadow: 0 24px 50px rgba(60, 38, 20, .35);
 }
 
