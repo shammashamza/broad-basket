@@ -146,3 +146,21 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--blue); bord
 }
 .notice { border: 2px solid var(--ink); border-radius: 16px; background: #fff3d9; }
 .dropzone { border: 2.5px dashed var(--ink); border-radius: 20px; background: var(--surface-2); }
+
+
+/* Login stat cards: padded, labels visible */
+.login-stats { gap: 14px; }
+.login-stats > div {
+  padding: 16px 18px; display: flex; flex-direction: column; gap: 2px;
+  min-height: 0; overflow: visible;
+}
+.login-stats strong { font-family: var(--serif); font-size: 26px; line-height: 1.1; }
+.login-stats span {
+  display: block; font-size: 10px; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted);
+}
+/* Status pills: colour by meaning (class or data variants if present) */
+.badge-success, .badge-delivered, .badge-paid, .badge-approved { background: #7be0b8; }
+.badge-warning, .badge-pending, .badge-processing { background: var(--butter); }
+.badge-danger, .badge-cancelled, .badge-refunded, .badge-failed { background: #ffb3ab; }
+.badge-info, .badge-shipped { background: var(--blue); }
