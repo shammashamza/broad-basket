@@ -164,3 +164,94 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--blue); bord
 .badge-warning, .badge-pending, .badge-processing { background: var(--butter); }
 .badge-danger, .badge-cancelled, .badge-refunded, .badge-failed { background: #ffb3ab; }
 .badge-info, .badge-shipped { background: var(--blue); }
+
+
+/* --- Pastel palette (admin) --- */
+:root {
+  --bg: #fdf6ec;
+  --surface-2: #fffaf2;
+  --surface-3: #fdeeda;
+  --ink: #3a3554;
+  --ink-soft: #5b5578;
+  --muted: #8a84a3;
+  --line: #3a3554;
+  --line-dark: #3a3554;
+  --green: #7fc8a9;
+  --green-2: #63b391;
+  --accent: #ffb3a0;
+  --accent-soft: #ffe7de;
+  --accent-deep: #e88a72;
+  --gold: #f6cf8b;
+  --blue: #a8d8f0;
+  --pink: #ffc2d9;
+  --lilac: #cfc0f5;
+  --butter: #ffe9a8;
+  --sidebar: #efe9fb;
+  --sidebar-2: #e2d8f7;
+  --sidebar-text: #3a3554;
+  --sidebar-muted: #7d76a0;
+  --shadow-sm: 4px 4px 0 rgba(58, 53, 84, 0.85);
+  --shadow-md: 7px 7px 0 rgba(58, 53, 84, 0.85);
+  --shadow-lg: 10px 10px 0 rgba(58, 53, 84, 0.85);
+}
+body {
+  background:
+    radial-gradient(circle, rgba(58, 53, 84, 0.08) 1.5px, transparent 1.6px) 0 0 / 26px 26px,
+    linear-gradient(180deg, #fdf6ec, #f7f0fb 60%, #eef7f2);
+}
+::selection { background: var(--pink); color: var(--ink); }
+.eyebrow { box-shadow: 3px 3px 0 rgba(58, 53, 84, 0.85); }
+
+/* Buttons */
+.btn { box-shadow: 3px 3px 0 rgba(58, 53, 84, 0.85); }
+.btn:hover { box-shadow: 4px 4px 0 rgba(58, 53, 84, 0.85); }
+.btn-primary { background: #ffb3a0; color: var(--ink); }
+.btn-primary:hover { background: #ffc2ae; }
+.btn-secondary:hover { background: var(--blue); }
+.btn-accent { background: var(--butter); }
+.btn-danger { background: #f4a9a0; color: var(--ink); }
+.icon-button { box-shadow: 3px 3px 0 rgba(58, 53, 84, 0.85); }
+
+/* Login */
+.login-visual {
+  background:
+    radial-gradient(circle, rgba(255,255,255,.55) 2px, transparent 2.2px) 0 0 / 24px 24px,
+    linear-gradient(150deg, #ffc2d9, #ffb3a0 55%, #ffe9a8);
+}
+.brand-mark { background: #ffb3a0; color: var(--ink); box-shadow: 3px 3px 0 rgba(58,53,84,.85); }
+.login-quote h2 { color: var(--ink); text-shadow: 3px 3px 0 rgba(255, 255, 255, 0.65); }
+.login-quote p { color: var(--ink-soft); }
+.login-stats > div { box-shadow: 4px 4px 0 rgba(58, 53, 84, 0.85); }
+.demo-access { box-shadow: 5px 5px 0 var(--lilac), 5px 5px 0 2px var(--ink); }
+.demo-account:hover { background: var(--butter); }
+input:focus, select:focus, textarea:focus { outline-color: var(--blue); }
+
+/* Sidebar: soft lilac */
+.sidebar { background: var(--sidebar); }
+.nav-item { color: var(--ink-soft); }
+.nav-item:hover { background: var(--sidebar-2); color: var(--ink); }
+.nav-item.is-active { background: var(--butter); color: var(--ink); }
+.sidebar-user { border-top-color: rgba(58, 53, 84, 0.3); }
+.avatar { background: var(--pink); }
+
+/* Topbar + cards */
+.topbar { background: rgba(253, 246, 236, 0.92); }
+.global-search, .search-field { box-shadow: 3px 3px 0 rgba(58, 53, 84, 0.85); }
+.card, .kpi-card, .empty-panel, .team-card, .role-card, .settings-section,
+.review-admin-card, .notification-feed-card, .address-card {
+  box-shadow: 6px 6px 0 rgba(58, 53, 84, 0.85);
+}
+.kpi-card:nth-child(2) { box-shadow: 6px 6px 0 var(--blue), 6px 6px 0 2.5px var(--ink); }
+.kpi-card:nth-child(3) { box-shadow: 6px 6px 0 var(--pink), 6px 6px 0 2.5px var(--ink); }
+.kpi-card:nth-child(4) { box-shadow: 6px 6px 0 var(--butter), 6px 6px 0 2.5px var(--ink); }
+.page-header h1, .dash-head h1 { text-shadow: 3px 3px 0 rgba(255, 194, 217, 0.8); }
+
+/* Tables + badges */
+.data-table th { background: #f3ecfd; }
+.data-table tbody tr:hover { background: #fdf3e3; }
+.badge { background: var(--butter); }
+.badge-success, .badge-delivered, .badge-paid, .badge-approved { background: #bde8d2; }
+.badge-danger, .badge-cancelled, .badge-refunded, .badge-failed { background: #ffd2cc; }
+.badge-info, .badge-shipped { background: var(--blue); }
+.notice { background: #fdf3e3; }
+.modal, .notification-popover, .toast { box-shadow: 9px 9px 0 rgba(58, 53, 84, 0.85); }
