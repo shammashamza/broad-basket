@@ -235,3 +235,23 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--sky); borde
   box-shadow: 4px 4px 0 var(--ink);
 }
 .newsletter-band input::placeholder { color: var(--muted); }
+
+
+/* Shop filter chips: true pills, count badge inside the border */
+.filter-pill {
+  border-radius: 999px; padding: 9px 16px; overflow: visible;
+  display: inline-flex; align-items: center; gap: 8px;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.filter-pill .count, .filter-pill small, .filter-pill span {
+  background: var(--butter); color: var(--ink);
+  border: 1.5px solid var(--ink); border-radius: 999px;
+  padding: 0 7px; font-weight: 800; line-height: 1.5;
+}
+.filter-pill.is-active .count, .filter-pill.is-active small, .filter-pill.is-active span {
+  background: var(--pink);
+}
+.shop-toolbar select, .sort-select select, select.sort-select {
+  border: 2px solid var(--ink); border-radius: 999px; background: #fff;
+  padding: 10px 38px 10px 16px; box-shadow: 3px 3px 0 var(--ink); font-weight: 700;
+}
