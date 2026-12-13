@@ -212,3 +212,26 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--sky); borde
   .hero-chip { animation: none; }
   .world-card, .gift-banner, .hero-image-frame { transform: none; }
 }
+
+
+/* --- Fixes after live check --- */
+:root { --serif: "Baloo 2", "Space Grotesk", "Avenir Next", sans-serif; }
+.eyebrow {
+  width: fit-content; max-width: 100%;
+  color: var(--ink) !important; background: #fff !important;
+}
+.hero-image-frame::after { display: none; }
+.hero-decor--flower { display: none; }
+.review-grid { border-top: none; padding: 8px 14px 8px 6px; }
+.review-grid .review-card {
+  box-sizing: border-box; max-width: 100%;
+  padding: 28px 30px; margin: 0 8px 20px 0;
+}
+.shop-toolbar { padding-left: 8px; padding-right: 8px; overflow: visible; }
+.filter-pills { padding: 8px 6px; }
+.newsletter-band input {
+  background: #fff; color: var(--ink);
+  border: 2px solid var(--ink); border-radius: 999px; padding: 14px 20px;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+.newsletter-band input::placeholder { color: var(--muted); }
