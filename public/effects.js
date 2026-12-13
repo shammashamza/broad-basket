@@ -264,6 +264,10 @@
       rotY = -18; rotX = 6; zoom = 1; velY = 0; zoomInput.value = 100;
     }
     overlay.querySelector('.bb-3d-controls').addEventListener('click', function (event) {
+      if (event.target.closest('.bb-3d-add')) {
+        setTimeout(closeViewer, 180);
+        return;
+      }
       var btn = event.target.closest('[data-act]');
       if (!btn) return;
       var act = btn.getAttribute('data-act');
