@@ -294,3 +294,45 @@
     if (event.key === 'Escape') closeViewer();
   });
 })();
+
+
+/* --- Night mode switch (top header) --- */
+(function () {
+  var MOON = '<svg class="bb-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5Z"/></svg>';
+  var SUN = '<svg class="bb-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+  var KEY = 'bb-night-mode';
+
+  function sheet() { return document.getElementById('bb-night-theme'); }
+  function apply(on, btn) {
+    var link = sheet();
+    if (link) link.disabled = !on;
+    document.body.classList.toggle('bb-night', on);
+    if (btn) {
+      btn.classList.toggle('is-night', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.setAttribute('aria-label', on ? 'Switch to day mode' : 'Switch to night mode');
+      btn.title = on ? 'Day mode' : 'Night mode';
+    }
+    try { localStorage.setItem(KEY, on ? '1' : '0'); } catch (e) {}
+  }
+  function inject() {
+    var actions = document.querySelector('.header-actions');
+    if (!actions || actions.querySelector('.bb-night-btn')) return;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'bb-night-btn';
+    btn.innerHTML = MOON + SUN;
+    var cart = document.getElementById('cart-toggle');
+    if (cart && cart.parentNode === actions) actions.insertBefore(btn, cart);
+    else actions.appendChild(btn);
+    var on = false;
+    try { on = localStorage.getItem(KEY) === '1'; } catch (e) {}
+    apply(on, btn);
+    btn.addEventListener('click', function () {
+      apply(!document.body.classList.contains('bb-night'), btn);
+    });
+  }
+  var observer = new MutationObserver(inject);
+  observer.observe(document.body, { childList: true, subtree: true });
+  inject();
+})();
