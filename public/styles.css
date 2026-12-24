@@ -2115,3 +2115,12 @@ h2 em, h1 em { font-style: italic; color: var(--clay); }
   .order-account-back { flex-wrap: wrap; }
   .mobile-dock .dock-item { font-size: 7px; }
 }
+
+/* Sign in with Google (Supabase) */
+.auth-divider { display: flex; align-items: center; gap: 12px; margin: 18px 0 14px; color: var(--muted, #8a7f72); font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.08em; }
+.auth-divider::before, .auth-divider::after { content: ''; flex: 1; height: 1px; background: var(--line, #e3d9cc); }
+.button--google { background: #fff; color: #1f1f1f; border: 1px solid #dadce0; display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
+.button--google:hover { background: #f8f9fa; }
+.button--google svg { width: 20px; height: 20px; flex: none; }
+.button--google:hover svg { transform: none; }
+.button--google:disabled { opacity: 0.6; cursor: wait; }
