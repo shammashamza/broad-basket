@@ -3,8 +3,9 @@ import {
   sessionCookie,
 } from './auth.js';
 import { setting } from './database.js';
-import { hashPassword, passwordIssue, verifyPassword } from './security.js';
-import { HttpError, email as parseEmail, requiredString } from './utils.js';
+import { hashPassword, passwordIssue, randomToken, verifyPassword } from './security.js';
+import { verifySupabaseGoogleUser } from './supabase-auth.js';
+import { HttpError, email as parseEmail, optionalString, requiredString } from './utils.js';
 
 const DUMMY_HASH = hashPassword('not-a-real-password-4821');
 
@@ -43,6 +44,56 @@ export function registerAuthRoutes(router, db, { limiter }) {
     db.prepare('UPDATE staff SET last_login_at = ?, updated_at = ? WHERE id = ?').run(now, now, staff.id);
     cleanupSessions(db);
     audit(db, staff, 'auth.login', 'staff', staff.id, 'Signed in to the admin portal.', ctx.ip);
+    ctx.res.setHeader('Set-Cookie', sessionCookie(session.token, session.maxAge));
+    return {
+      data: {
+        staff: publicStaff({ ...staff, last_login_at: now }),
+        csrfToken: session.csrf,
+        permissions: ROLE_PERMISSIONS[staff.role] ?? [],
+        storeName: setting(db, 'store_name', 'Broad Basket'),
+        currency: setting(db, 'currency', 'QAR'),
+      },
+    };
+  }, { auth: false });
+
+
+  router.post('/api/admin/auth/google', async (ctx) => {
+    const key = `login-google:${ctx.ip}`;
+    if (!limiter.check(key, 10, 15 * 60 * 1000)) {
+      throw new HttpError(429, 'Too many sign-in attempts. Please wait 15 minutes and try again.');
+    }
+    const accessToken = typeof ctx.body.accessToken === 'string' ? ctx.body.accessToken : '';
+    if (!accessToken) throw new HttpError(422, 'Missing Google sign-in token.');
+    const googleUser = await verifySupabaseGoogleUser(accessToken);
+    const email = parseEmail(googleUser.email);
+    const allowlist = String(process.env.ADMIN_GOOGLE_EMAILS || '')
+      .split(',').map((value) => value.trim().toLowerCase()).filter(Boolean);
+    let staff = db.prepare('SELECT * FROM staff WHERE email = ? COLLATE NOCASE').get(email);
+    if (!staff && allowlist.includes(email.toLowerCase())) {
+      const now = new Date().toISOString();
+      const name = optionalString(
+        googleUser.user_metadata?.full_name || googleUser.user_metadata?.name || email.split('@')[0], 120,
+      ) || email.split('@')[0];
+      const result = db.prepare(`
+        INSERT INTO staff (name, email, password_hash, role, status, created_at, updated_at)
+        VALUES (?, ?, ?, 'owner', 'active', ?, ?)
+      `).run(name, email, hashPassword(randomToken()), now, now);
+      staff = db.prepare('SELECT * FROM staff WHERE id = ?').get(Number(result.lastInsertRowid));
+      audit(db, staff, 'auth.google_staff_created', 'staff', staff.id, 'Owner staff account created from Google sign-in allowlist.', ctx.ip);
+    }
+    if (!staff || staff.status !== 'active') {
+      throw new HttpError(403, 'This Google account is not authorised for the admin portal.');
+    }
+    limiter.reset(key);
+    const session = issueSession(db, staff.id, {
+      ip: ctx.ip,
+      userAgent: ctx.req.headers['user-agent'] ?? '',
+      remember: true,
+    });
+    const now = new Date().toISOString();
+    db.prepare('UPDATE staff SET last_login_at = ?, updated_at = ? WHERE id = ?').run(now, now, staff.id);
+    cleanupSessions(db);
+    audit(db, staff, 'auth.google_login', 'staff', staff.id, 'Signed in to the admin portal with Google via Supabase.', ctx.ip);
     ctx.res.setHeader('Set-Cookie', sessionCookie(session.token, session.maxAge));
     return {
       data: {
