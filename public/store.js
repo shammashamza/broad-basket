@@ -274,13 +274,59 @@ function applyCustomerChrome() {
   });
 }
 
+const GOOGLE_BUTTON = `
+  <div class="auth-divider"><span>or</span></div>
+  <button type="button" class="button button--google button--full" id="google-signin">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.7-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.7-.4-3.9z"/></svg>
+    <span>Continue with Google</span>
+  </button>`;
+
+async function startGoogleSignIn(button) {
+  const error = document.getElementById('auth-error');
+  if (error) error.textContent = '';
+  button.disabled = true;
+  try {
+    const payload = await api('/api/store/auth/google/config');
+    if (!payload.data.enabled || !payload.data.supabaseUrl) {
+      throw new Error('Google sign-in is not set up yet. Please use email and password for now.');
+    }
+    const redirectTo = `${location.origin}/`;
+    location.href = `${payload.data.supabaseUrl}/auth/v1/authorize?provider=google&redirect_to=${encodeURIComponent(redirectTo)}`;
+  } catch (err) {
+    if (error) error.textContent = err.message;
+    button.disabled = false;
+  }
+}
+
+async function handleGoogleCallback() {
+  const hash = location.hash || '';
+  if (!hash.includes('access_token=') && !hash.includes('error_description=')) return false;
+  const params = new URLSearchParams(hash.replace(/^#/, ''));
+  history.replaceState(null, '', `${location.pathname}${location.search}#/account`);
+  const accessToken = params.get('access_token');
+  if (!accessToken) {
+    state.auth = { ...state.auth, mode: 'login', notice: params.get('error_description') || 'Google sign-in was cancelled.' };
+    return true;
+  }
+  try {
+    const payload = await api('/api/store/auth/google', { method: 'POST', body: { accessToken } });
+    setCustomerPayload(payload.data);
+    state.auth = { ...state.auth, notice: '' };
+    showToast(`Welcome, ${payload.data.customer.name}.`);
+  } catch (err) {
+    state.auth = { ...state.auth, mode: 'login', notice: err.message };
+  }
+  return true;
+}
+
 async function boot() {
   try {
     const payload = await api('/api/store/bootstrap');
     state.bootstrap = payload.data;
     (state.bootstrap.categories || []).forEach((category) => categoriesBySlug.set(category.slug, category));
     applyChrome();
-    await loadCustomerSession();
+    await handleGoogleCallback();
+    if (!state.customer) await loadCustomerSession();
     updateCartCount();
     await renderRoute();
     window.addEventListener('hashchange', renderRoute);
@@ -1731,6 +1777,7 @@ function renderAccountAuth({ message = '' } = {}) {
         <div class="auth-form-row"><label class="checkbox-label"><input type="checkbox" name="remember" checked><span>Keep me signed in</span></label><button type="button" class="link-button" data-auth-mode="forgot">Forgot password?</button></div>
         <p class="form-error" id="auth-error" role="alert"></p>
         <button class="button button--dark button--full" type="submit">Sign in ${icons.arrow}</button>
+        ${GOOGLE_BUTTON}
         ${switchLinks.login}
       </form>`;
   } else if (mode === 'signup') {
@@ -1742,6 +1789,7 @@ function renderAccountAuth({ message = '' } = {}) {
         <label class="checkbox-label"><input type="checkbox" name="marketing"><span>Send me occasional notes and offers from the basket</span></label>
         <p class="form-error" id="auth-error" role="alert"></p>
         <button class="button button--dark button--full" type="submit">Create my account ${icons.arrow}</button>
+        ${GOOGLE_BUTTON}
         ${switchLinks.signup}
       </form>`;
   } else if (mode === 'verify') {
@@ -1810,6 +1858,7 @@ function renderAccountAuth({ message = '' } = {}) {
       setAuth(next, { notice: '', preview: next === 'verify' || next === 'reset' ? auth.preview : null });
     });
   });
+  document.getElementById('google-signin')?.addEventListener('click', (event) => startGoogleSignIn(event.currentTarget));
   document.getElementById('resend-verification')?.addEventListener('click', async () => {
     try {
       const payload = await api('/api/store/auth/resend-verification', { method: 'POST', body: { email: auth.email } });
