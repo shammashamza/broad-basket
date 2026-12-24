@@ -847,3 +847,11 @@ svg { display: block; }
   .notification-row { padding: 14px 16px; }
   .notification-row-actions { flex-direction: column; }
 }
+
+/* Sign in with Google (Supabase) */
+.login-divider { display: flex; align-items: center; gap: 12px; margin: 18px 0 14px; color: #8a7f72; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; }
+.login-divider::before, .login-divider::after { content: ''; flex: 1; height: 1px; background: #e3d9cc; }
+.btn-google { background: #fff; color: #1f1f1f; border: 1px solid #dadce0; display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
+.btn-google:hover { background: #f8f9fa; }
+.btn-google svg { width: 20px; height: 20px; flex: none; }
+.btn-google:disabled { opacity: 0.6; cursor: wait; }

@@ -730,6 +730,64 @@ async function loadMe({ silent = false } = {}) {
   state.me.currencySymbol = payload.data.currencySymbol;
 }
 
+
+function applyLoginPayload(payload) {
+  state.me = payload.data.staff;
+  state.csrf = payload.data.csrfToken;
+  state.permissions = payload.data.permissions || [];
+  state.me.storeName = payload.data.storeName;
+  state.me.currency = payload.data.currency;
+  state.me.currencySymbol = payload.data.currency === 'QAR' ? 'QAR' : payload.data.currency;
+}
+
+async function startAdminGoogleSignIn(button) {
+  const error = document.getElementById('login-error');
+  error.textContent = '';
+  button.disabled = true;
+  try {
+    const response = await fetch('/api/store/auth/google/config', { credentials: 'same-origin' });
+    const payload = await response.json().catch(() => null);
+    if (!payload?.data?.enabled || !payload?.data?.supabaseUrl) {
+      throw new Error('Google sign-in is not set up yet. Please use email and password for now.');
+    }
+    const redirectTo = `${location.origin}/admin/`;
+    location.href = `${payload.data.supabaseUrl}/auth/v1/authorize?provider=google&redirect_to=${encodeURIComponent(redirectTo)}`;
+  } catch (err) {
+    error.textContent = err.message;
+    button.disabled = false;
+  }
+}
+
+async function handleAdminGoogleCallback() {
+  const hash = location.hash || '';
+  if (!hash.includes('access_token=') && !hash.includes('error_description=')) return false;
+  const params = new URLSearchParams(hash.replace(/^#/, ''));
+  history.replaceState(null, '', `${location.pathname}#/dashboard`);
+  const accessToken = params.get('access_token');
+  if (!accessToken) {
+    showLogin(params.get('error_description') || 'Google sign-in was cancelled.');
+    return true;
+  }
+  try {
+    const response = await fetch('/api/admin/auth/google', {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ accessToken }),
+    });
+    const payload = await response.json().catch(() => null);
+    if (!response.ok) throw new Error(payload?.error?.message || 'Google sign-in failed.');
+    applyLoginPayload(payload);
+    showShell();
+    loadAdminNotifications();
+    await renderRoute();
+    toast(`Welcome back, ${payload.data.staff.name.split(' ')[0]}.`);
+  } catch (err) {
+    showLogin(err.message);
+  }
+  return true;
+}
+
 async function handleLogin(event) {
   event.preventDefault();
   if (state.loginBusy) return;
@@ -750,12 +808,7 @@ async function handleLogin(event) {
     });
     const payload = await response.json().catch(() => null);
     if (!response.ok) throw new Error(payload?.error?.message || 'Could not sign in.');
-    state.me = payload.data.staff;
-    state.csrf = payload.data.csrfToken;
-    state.permissions = payload.data.permissions || [];
-    state.me.storeName = payload.data.storeName;
-    state.me.currency = payload.data.currency;
-    state.me.currencySymbol = payload.data.currency === 'QAR' ? 'QAR' : payload.data.currency;
+    applyLoginPayload(payload);
     form.reset();
     showShell();
     loadAdminNotifications();
@@ -3972,6 +4025,7 @@ async function runGlobalSearch(value) {
 
 function bindEvents() {
   document.getElementById('login-form').addEventListener('submit', handleLogin);
+  document.getElementById('google-signin')?.addEventListener('click', (event) => startAdminGoogleSignIn(event.currentTarget));
   document.getElementById('toggle-password').addEventListener('click', () => {
     const input = document.getElementById('login-password');
     const toggle = document.getElementById('toggle-password');
@@ -4059,6 +4113,7 @@ function bindEvents() {
 
 async function init() {
   bindEvents();
+  if (await handleAdminGoogleCallback()) return;
   try {
     await loadMe({ silent: true });
     showShell();
