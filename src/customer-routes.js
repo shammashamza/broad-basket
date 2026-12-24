@@ -73,6 +73,33 @@ function sendCodeEmail(db, { templateKey, customerName, mail, code }) {
   return devPreview(code);
 }
 
+function supabaseAuthConfig() {
+  const url = String(process.env.SUPABASE_URL || '').replace(/\/+$/, '');
+  const anonKey = String(process.env.SUPABASE_ANON_KEY || '');
+  return url && anonKey ? { url, anonKey } : null;
+}
+
+async function verifySupabaseGoogleUser(accessToken) {
+  const config = supabaseAuthConfig();
+  if (!config) throw new HttpError(503, 'Google sign-in is not set up yet.');
+  let response;
+  try {
+    response = await fetch(`${config.url}/auth/v1/user`, {
+      headers: { apikey: config.anonKey, Authorization: `Bearer ${accessToken}` },
+    });
+  } catch {
+    throw new HttpError(502, 'Could not reach the sign-in service. Please try again.');
+  }
+  if (!response.ok) throw new HttpError(401, 'Google sign-in could not be verified. Please try again.');
+  const user = await response.json().catch(() => null);
+  const providers = user?.app_metadata?.providers || [user?.app_metadata?.provider].filter(Boolean);
+  const identityProviders = (user?.identities || []).map((identity) => identity.provider);
+  if (!user?.email || (!providers.includes('google') && !identityProviders.includes('google'))) {
+    throw new HttpError(401, 'Google sign-in could not be verified. Please try again.');
+  }
+  return user;
+}
+
 function customerOrderSummary(row) {
   return {
     id: row.id,
@@ -228,6 +255,79 @@ export function registerCustomerRoutes(router, db, { limiter }) {
     ctx.res.setHeader('Set-Cookie', customerCookie(session.token, session.maxAge));
     auditCustomer(db, { id: row.customer_id, name: row.name }, 'customer.login', 'Customer signed in.', ctx.ip);
     const customer = { id: row.customer_id, name: row.name, email: row.email, phone: row.phone, marketingOptIn: Boolean(row.marketing_opt_in), createdAt: row.customer_created_at };
+    return { data: accountPayload(db, { customerId: row.customer_id, csrf: session.csrf, customer }) };
+  });
+
+
+  router.get('/api/store/auth/google/config', () => {
+    const config = supabaseAuthConfig();
+    return { data: { enabled: Boolean(config), supabaseUrl: config ? config.url : null } };
+  });
+
+  router.post('/api/store/auth/google', async (ctx) => {
+    if (!limiter.check(`customer-google:${ctx.ip}`, 12, 15 * 60 * 1000)) {
+      throw new HttpError(429, 'Too many sign-in attempts. Please wait a few minutes.');
+    }
+    const accessToken = typeof ctx.body.accessToken === 'string' ? ctx.body.accessToken : '';
+    if (!accessToken) throw new HttpError(422, 'Missing Google sign-in token.');
+    const googleUser = await verifySupabaseGoogleUser(accessToken);
+    const mail = parseEmail(googleUser.email);
+    const name = optionalString(
+      googleUser.user_metadata?.full_name || googleUser.user_metadata?.name || mail.split('@')[0],
+      120,
+    ) || mail.split('@')[0];
+    const now = nowIso();
+    let row = db.prepare(`
+      SELECT ca.*, c.name, c.phone, c.status AS customer_status, c.marketing_opt_in, c.created_at AS customer_created_at
+      FROM customer_accounts ca JOIN customers c ON c.id = ca.customer_id
+      WHERE ca.email = ? COLLATE NOCASE
+    `).get(mail);
+    if (row) {
+      if (row.status !== 'active' || row.customer_status !== 'active') {
+        throw new HttpError(403, 'This account cannot be used. Please contact support.');
+      }
+      db.prepare(`
+        UPDATE customer_accounts
+        SET email_verified_at = COALESCE(email_verified_at, ?), verification_token_hash = NULL,
+            verification_expires_at = NULL, last_login_at = ?, updated_at = ?
+        WHERE id = ?
+      `).run(now, now, now, row.id);
+    } else {
+      const customer = db.prepare('SELECT * FROM customers WHERE email = ? COLLATE NOCASE').get(mail);
+      if (customer?.status === 'blocked') throw new HttpError(403, 'This account cannot be created. Please contact support.');
+      let customerId;
+      if (customer) {
+        customerId = customer.id;
+      } else {
+        const result = db.prepare(`
+          INSERT INTO customers (name, email, phone, marketing_opt_in, created_at, updated_at)
+          VALUES (?, ?, '', 0, ?, ?)
+        `).run(name, mail, now, now);
+        customerId = Number(result.lastInsertRowid);
+      }
+      const accountResult = db.prepare(`
+        INSERT INTO customer_accounts (
+          customer_id, email, password_hash, status, email_verified_at, last_login_at, created_at, updated_at
+        ) VALUES (?, ?, ?, 'active', ?, ?, ?, ?)
+      `).run(customerId, mail, hashPassword(randomToken()), now, now, now, now);
+      ensureCustomerPreferences(db, customerId);
+      row = db.prepare(`
+        SELECT ca.*, c.name, c.phone, c.status AS customer_status, c.marketing_opt_in, c.created_at AS customer_created_at
+        FROM customer_accounts ca JOIN customers c ON c.id = ca.customer_id
+        WHERE ca.id = ?
+      `).get(Number(accountResult.lastInsertRowid));
+      notifyAdmin(db, {
+        templateKey: 'admin_account',
+        variables: { customer_name: row.name, customer_email: row.email },
+        link: `#/customers/${row.customer_id}`,
+      });
+    }
+    limiter.reset(`customer-google:${ctx.ip}`);
+    const session = issueCustomerSession(db, row.id, { ip: ctx.ip, userAgent: ctx.req.headers['user-agent'] ?? '' });
+    cleanupCustomerSessions(db);
+    ctx.res.setHeader('Set-Cookie', customerCookie(session.token, session.maxAge));
+    const customer = { id: row.customer_id, name: row.name, email: row.email, phone: row.phone, marketingOptIn: Boolean(row.marketing_opt_in), createdAt: row.customer_created_at };
+    auditCustomer(db, customer, 'customer.google_login', 'Customer signed in with Google via Supabase.', ctx.ip);
     return { data: accountPayload(db, { customerId: row.customer_id, csrf: session.csrf, customer }) };
   });
 
