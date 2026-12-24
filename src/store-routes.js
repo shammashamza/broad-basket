@@ -11,6 +11,7 @@ const PUBLIC_SETTING_KEYS = [
   'hero_title', 'hero_subtitle', 'hero_image', 'hero_cta', 'story_title', 'story_body', 'story_image',
   'instagram_url', 'pinterest_url', 'footer_note', 'meta_description', 'tax_rate_bps', 'checkout_enabled',
   'returns_window_days', 'payment_card', 'payment_cod', 'payment_bank', 'bank_instructions',
+  'order_timeline_enabled',
 ];
 
 const PRODUCT_SELECT = `

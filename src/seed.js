@@ -29,6 +29,7 @@ const DEFAULT_SETTINGS = {
   announcement: 'Free Qatar delivery over QAR 250',
   announcement_enabled: '1',
   checkout_enabled: '1',
+  order_timeline_enabled: '1',
   maintenance_mode: '0',
   payment_card: '1',
   payment_cod: '1',

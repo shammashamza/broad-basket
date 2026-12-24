@@ -3418,6 +3418,7 @@ async function renderSettings(route) {
       <div class="settings-section-head form-section-head span-2"><h3>Checkout availability</h3><p>Control whether customers can complete an order.</p></div>
       ${switchField({ name: 'checkout_enabled', label: 'Checkout is open', checked: settings.checkout_enabled === '1' })}
       ${switchField({ name: 'announcement_enabled', label: 'Show the announcement bar', checked: settings.announcement_enabled === '1' })}
+      ${switchField({ name: 'order_timeline_enabled', label: 'Show order timeline to customers', checked: settings.order_timeline_enabled !== '0' })}
       ${field({ label: 'Announcement text', name: 'announcement', value: settings.announcement, span: 2 })}
       <div class="divider"></div>
       <div class="form-section-head span-2"><h3>Payment methods</h3><p>These options appear at checkout. Card payments are simulated in this demo.</p></div>
@@ -3485,6 +3486,7 @@ async function renderSettings(route) {
       for (const key of ['announcement', 'bank_instructions']) add(key, data[key] ?? '');
       add('checkout_enabled', form.querySelector('[name="checkout_enabled"]').checked ? '1' : '0');
       add('announcement_enabled', form.querySelector('[name="announcement_enabled"]').checked ? '1' : '0');
+      add('order_timeline_enabled', form.querySelector('[name="order_timeline_enabled"]').checked ? '1' : '0');
       for (const key of ['payment_card', 'payment_cod', 'payment_bank', 'tax_inclusive']) add(key, form.querySelector(`[name="${key}"]`).checked ? '1' : '0');
       add('low_stock_threshold', String(Number(data.low_stock_threshold) || 0));
       add('returns_window_days', String(Number(data.returns_window_days) || 0));

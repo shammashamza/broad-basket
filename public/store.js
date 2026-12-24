@@ -1666,6 +1666,7 @@ async function renderOrder(route) {
             </div>
           `}
 
+          ${state.bootstrap.settings.order_timeline_enabled === '0' ? '' : `
           <section class="order-card">
             <div class="order-card-head"><h2>Order timeline</h2><button type="button" class="link-button" id="refresh-order-status">Refresh status ${icons.refresh}</button></div>
             <div class="order-timeline" id="order-timeline">
@@ -1676,7 +1677,7 @@ async function renderOrder(route) {
                 </div>
               `).join('') : '<p class="muted">Your order timeline will appear here as it moves.</p>'}
             </div>
-          </section>
+          </section>`}
 
           <section class="order-card">
             <div class="order-card-head"><h2>Your little things</h2><span>${order.itemCount} ${order.itemCount === 1 ? 'item' : 'items'}</span></div>
